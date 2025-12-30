@@ -14,8 +14,6 @@ const PatientList = ({ onSelectPatient }) => {
 
   // TODO: Implement the fetchPatients function
   // This function should:
-  // 1. Call apiService.getPatients with appropriate parameters (page, limit, search)
-  // 2. Update the patients state with the response data
   // 3. Update the pagination state
   // 4. Handle loading and error states
   const fetchPatients = async () => {
@@ -74,10 +72,6 @@ const PatientList = ({ onSelectPatient }) => {
           // TODO: Add value, onChange handlers
         />
       </div>
-
-      {/* TODO: Implement patient list display */}
-      {/* Map through patients and display them */}
-      {/* Each patient should be clickable and call onSelectPatient with patient.id */}
         <div className="patient-list">
           {patients.length === 0 ? (
             <div className="placeholder">
@@ -93,7 +87,7 @@ const PatientList = ({ onSelectPatient }) => {
                   className="patient-list-item"
                   role="button"
                   tabIndex={0}
-                  onClick={() => onSelectPatient?.(id)}
+                  onClick={() => onSelectPatient?.(patientId)}
                 >
                   <div className="patient-name">{name}</div>
                   <div className="patient-meta">
@@ -106,11 +100,25 @@ const PatientList = ({ onSelectPatient }) => {
           )}
       </div>
 
-      {/* TODO: Implement pagination controls */}
-      {/* Show pagination buttons if pagination data is available */}
       {pagination && (
         <div className="pagination">
-          {/* Your pagination implementation here */}
+          <button
+            disabled={pagination.page <= 1}
+            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+          >
+            Prev
+          </button>
+
+          <span>
+            Page {pagination.page} / {pagination.totalPages}
+          </span>
+
+          <button
+            disabled={pagination.page >= pagination.totalPages}
+            onClick={() => setCurrentPage((page) => page + 1)}
+          >
+            Next
+          </button>
         </div>
       )}
     </div>
