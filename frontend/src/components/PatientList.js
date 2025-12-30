@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import './PatientList.css';
 import { apiService } from '../services/apiService';
 
+const PAGE_SIZE = 10
+
 const PatientList = ({ onSelectPatient }) => {
   const [patients, setPatients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -17,12 +19,18 @@ const PatientList = ({ onSelectPatient }) => {
   // 3. Update the pagination state
   // 4. Handle loading and error states
   const fetchPatients = async () => {
-    // Your implementation here
     setLoading(true);
+    setError(null)
+
     try {
-      // TODO: Call API and update state
+      const patientsList = await apiService.getPatients(currentPage, PAGE_SIZE, searchTerm)
+
+      setPatients(patientsList.patients || [])
+      setPagination(patientsList.pagination || null)
+
     } catch (err) {
-      setError(err.message);
+      const errorMsg = err?.response?.message || err.message || 'Unknown error'
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }
@@ -70,12 +78,32 @@ const PatientList = ({ onSelectPatient }) => {
       {/* TODO: Implement patient list display */}
       {/* Map through patients and display them */}
       {/* Each patient should be clickable and call onSelectPatient with patient.id */}
-      <div className="patient-list">
-        {/* Your implementation here */}
-        <div className="placeholder">
-          <p>Patient list will be displayed here</p>
-          <p>Implement the patient list rendering</p>
-        </div>
+        <div className="patient-list">
+          {patients.length === 0 ? (
+            <div className="placeholder">
+              <p>No patients found.</p>
+            </div>
+          ) : (
+            patients.map((patient) => {
+              const { id, name, patientId, email } = patient;
+
+              return (
+                <div
+                  key={id}
+                  className="patient-list-item"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onSelectPatient?.(id)}
+                >
+                  <div className="patient-name">{name}</div>
+                  <div className="patient-meta">
+                    <span>{patientId}</span>
+                    <span>{email}</span>
+                  </div>
+                </div>
+              );
+            })
+          )}
       </div>
 
       {/* TODO: Implement pagination controls */}
