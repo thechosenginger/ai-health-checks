@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import './PatientDetail.css';
 import { apiService } from '../services/apiService';
 
-
-
 const PatientDetail = ({ id, onBack }) => {
   const [patient, setPatient] = useState(null);
   const [records, setRecords] = useState([]);
@@ -86,16 +84,69 @@ const PatientDetail = ({ id, onBack }) => {
             <div className='info-label'>Name</div>
             <div className='info-value'>{name || '-'}</div>
           </div>
+
+          <div className="info-item">
+              <div className="info-label">Patient ID</div>
+              <div className="info-value">{pid || '-'}</div>
+            </div>
+
+            <div className="info-item">
+              <div className="info-label">Email</div>
+              <div className="info-value">{email || '-'}</div>
+            </div>
+
+            <div className="info-item">
+              <div className="info-label">Date of Birth</div>
+              <div className="info-value">{dateOfBirth || '-'}</div>
+            </div>
+
+            <div className="info-item">
+              <div className="info-label">Gender</div>
+              <div className="info-value">{gender || '-'}</div>
+            </div>
+
+            <div className="info-item">
+              <div className="info-label">Phone</div>
+              <div className="info-value">{phone || '-'}</div>
+            </div>
+
+            <div className="info-item info-item--full">
+              <div className="info-label">Address</div>
+              <div className="info-value">{address || '-'}</div>
+            </div>
+
+            <div className="info-item info-item--full">
+              <div className="info-label">Wallet Address</div>
+              <div className="info-value mono">{walletAddress || '-'}</div>
+            </div>
         </div>
 
-        {/* TODO: Display patient records */}
-        {/* Show list of medical records with: type, title, date, doctor, hospital, status */}
         <div className="patient-records-section">
           <h2>Medical Records ({records.length})</h2>
-          {/* Your implementation here */}
-          <div className="placeholder">
-            <p>Display medical records here</p>
-          </div>
+          {records.length === 0 ? (
+            <div className='placeholder'>No medical records found.</div>
+          ) : (
+            <div className='records-list'>
+              {records.map((record) => (
+                <div className="record-card" key={record.id ?? record._id ?? `${record.title}-${record.date}`}>
+                  <div className="record-top">
+                    <div className="record-title">{record.title ?? 'Untitled'}</div>
+                    {record.status && <div className="record-status">{record.status}</div>}
+                  </div>
+
+                  <div className="record-meta">
+                    <span>{record.type ?? '-'}</span>
+                    <span>{record.date ?? '-'}</span>
+                  </div>
+
+                  <div className="record-meta">
+                    <span>{record.doctor ?? '-'}</span>
+                    <span>{record.hospital ?? '-'}</span>
+                  </div>
+                </div>
+              ))}
+              </div>
+          )}
         </div>
       </div>
     </div>
