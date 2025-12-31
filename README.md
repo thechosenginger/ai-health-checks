@@ -1,5 +1,7 @@
 # AI Health Chains - Take-home Assessment
 
+## Feedback
+I appreciate this challenge to work on something new and exciting. This is the first time I have interacted with blockchain in any fashion and found the expereince to be amazing. I  will continue to tinker with this codebase, as I personally have so much more I want to put into it so it feels right in my eyes. That would include more time into dynamic and reuseable components for things like the ErrorState, LoadingState, and the design of the cards for the records and users. Add typecasting and jsdocs for readability and intellisence as the codebase grows. I would also like to get this to the point of test driven development, or at least unit coverage and end to end testing. These changes alone require more time than I have for an interview, but this gives me a platform to continue to practice and have fun on something new and exciting. Thank you again for the challenge.
 ## Overview
 
 The project is a healthcare data management platform that integrates blockchain technology for consent tracking and data integrity.
