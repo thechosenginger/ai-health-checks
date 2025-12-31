@@ -17,18 +17,18 @@ const PatientList = ({ onSelectPatient }) => {
 
   const debounceRef = useRef(null);
 
-  const fetchPatients = async (page: number, search: string) => {
+  const fetchPatients = async (page, search) => {
     setLoading(true);
     setError(null)
 
     try {
-      const patientsList = await apiService.getPatients(currentPage, PAGE_SIZE, searchTerm)
+      const patientsList = await apiService.getPatients(page, PAGE_SIZE, search)
 
       setPatients(patientsList?.patients ?? [])
       setPagination(patientsList?.pagination ?? null)
 
     } catch (err) {
-      const errorMsg = err?.response?.message || err.message || 'Unknown error'
+      const errorMsg = err?.response?.data?.message || err.message || 'Unknown error'
       setError(errorMsg);
       setPatients([])
       setPagination(null)
@@ -105,7 +105,7 @@ const PatientList = ({ onSelectPatient }) => {
                 className="patient-list-item"
                 role="button"
                 tabIndex={0}
-                onClick={() => onSelectPatient?.(patientId)}
+                onClick={() => onSelectPatient(id)}
               >
                 <div className="patient-name">{name}</div>
                 <div className="patient-id">{patientId}</div>

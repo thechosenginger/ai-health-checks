@@ -2,32 +2,47 @@ import React, { useState, useEffect } from 'react';
 import './PatientDetail.css';
 import { apiService } from '../services/apiService';
 
-const PatientDetail = ({ patientId, onBack }) => {
+
+
+const PatientDetail = ({ id, onBack }) => {
   const [patient, setPatient] = useState(null);
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // TODO: Implement fetchPatientData function
-  // This should fetch both patient details and their records
   useEffect(() => {
     const fetchPatientData = async () => {
       setLoading(true);
+      setError(null)
+
       try {
-        // TODO: Fetch patient data using apiService.getPatient(patientId)
-        // TODO: Fetch patient records using apiService.getPatientRecords(patientId)
-        // TODO: Update state with fetched data
+        const [patientRes, recordsRes] = await Promise.all([
+          apiService.getPatient(id),
+          apiService.getPatientRecords(id)
+        ])
+
+        setPatient(patientRes)
+        setRecords(recordsRes?.records ?? recordsRes ?? [])
+
       } catch (err) {
-        setError(err.message);
+        const errorMsg = err?.response?.data?.message || err.message || 'Unknown error';
+        setError(errorMsg);
+        setPatient(null);
+        setRecords([]);
       } finally {
         setLoading(false);
       }
     };
 
-    if (patientId) {
+    if (id) {
       fetchPatientData();
+    } else {
+      setLoading(false)
+      setPatient(null)
+      setRecords([])
     }
-  }, [patientId]);
+
+  }, [id]);
 
   if (loading) {
     return (
@@ -46,6 +61,17 @@ const PatientDetail = ({ patientId, onBack }) => {
     );
   }
 
+  const {
+    name,
+    patientId: pid,
+    email,
+    dateOfBirth,
+    gender,
+    phone,
+    address,
+    walletAddress
+  } = patient
+
   return (
     <div className="patient-detail-container">
       <div className="patient-detail-header">
@@ -53,13 +79,12 @@ const PatientDetail = ({ patientId, onBack }) => {
       </div>
 
       <div className="patient-detail-content">
-        {/* TODO: Display patient information */}
-        {/* Show: name, email, dateOfBirth, gender, phone, address, walletAddress */}
         <div className="patient-info-section">
           <h2>Patient Information</h2>
-          {/* Your implementation here */}
-          <div className="placeholder">
-            <p>Display patient information here</p>
+
+          <div className='info-item'>
+            <div className='info-label'>Name</div>
+            <div className='info-value'>{name || '-'}</div>
           </div>
         </div>
 

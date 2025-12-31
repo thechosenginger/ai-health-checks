@@ -73,7 +73,7 @@ function App() {
           <div className="patients-container">
             {selectedPatient ? (
               <PatientDetail
-                patientId={selectedPatient}
+                id={selectedPatient}
                 onBack={() => setSelectedPatient(null)}
               />
             ) : (
