@@ -13,6 +13,7 @@ function App() {
   const { account, connectWallet, disconnectWallet, isConnected } = useWeb3();
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [activeTab, setActiveTab] = useState('patients');
+  const { signMessage } = useWeb3()
 
   useEffect(() => {
     // Check if wallet is already connected
@@ -85,7 +86,7 @@ function App() {
         )}
 
         {activeTab === 'consents' && (
-          <ConsentManagement account={account} />
+          <ConsentManagement account={account} signMessage={signMessage}/>
         )}
 
         {activeTab === 'transactions' && (
