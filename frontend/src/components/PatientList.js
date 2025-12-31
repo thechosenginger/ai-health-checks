@@ -58,49 +58,37 @@ const PatientList = ({ onSelectPatient }) => {
     setSearchTerm(e.target.value);
   };
 
-  // if (loading) {
-  //   return (
-  //     <div className="patient-list-container">
-  //       <div className="loading">Loading patients...</div>
-  //     </div>
-  //   );
-  // }
-
-  // if (error) {
-  //   return (
-  //     <div className="patient-list-container">
-  //       <div className="error">Error: {error}</div>
-  //     </div>
-  //   );
-  // }
-
   return (
     <div className="patient-list-container">
       <div className="patient-list-header">
         <h2>Patients</h2>
+        <div className="patient-list-controls">
+          <input
+            type="text"
+            placeholder="Search patients..."
+            className="search-input"
+            value={searchTerm}
+            onChange={handleSearch}
+          />
+          {searchTerm && (
+            <button
+              className="clear-search-btn"
+              onClick={() => {
+                setCurrentPage(1)
+                setSearchTerm('')
+              }}
+              type='button'
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
 
-        <input
-          type="text"
-          placeholder="Search patients..."
-          className="search-input"
-          value={searchTerm}
-          onChange={handleSearch}
-        />
 
-      {searchTerm && (
-        <button
-          className="clear-search-btn"
-          onClick={() => {
-            setCurrentPage(1)
-            setSearchTerm('')
-          }}
-          type='button'
-        >
-          Clear
-        </button>
-      )}
       {loading && <div className="loading">Loading patients...</div>}
       {error && <div className="error">Error: {error}</div>}
+
       {!loading && !error && (
         <div className="patient-list">
         {patients.length === 0 ? (
@@ -120,18 +108,16 @@ const PatientList = ({ onSelectPatient }) => {
                 onClick={() => onSelectPatient?.(patientId)}
               >
                 <div className="patient-name">{name}</div>
-                <div className="patient-meta">
-                  <span>{patientId}</span>
-                  <span>{email}</span>
+                <div className="patient-id">{patientId}</div>
+                <div className="patient-info">
+                  <div className="patient-info-item">{email}</div>
                 </div>
               </div>
             );
           })
         )}
-    </div>
-      )}
       </div>
-
+      )}
 
       {pagination && !loading && !error && (
         <div className="pagination">
